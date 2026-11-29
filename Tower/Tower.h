@@ -22,7 +22,7 @@ private:
     //helpers used by Fire() and Shoot()
     bool IsTargetable(Enemy* e, int now) const;
     double CalcPriority(Enemy* e, int now) const;
-    bool ChooseIce(Enemy* e, , int now) const;
+    bool ChooseIce(Enemy* e, int now) const;
     double BulletDamage(Enemy* e) const;
     int FreezeSteps(Enemy* e) const;
 public:
