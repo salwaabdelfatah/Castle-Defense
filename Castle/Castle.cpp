@@ -29,3 +29,15 @@ bool Castle::AllTowersDestroyed() const
     }
     return true;
 }
+
+RegionType Castle::NextAliveRegion(RegionType from) const
+{
+    RegionType r = NextRegion(from);
+    for (int i = 0; i < 3; i++)             // the three other regions, clockwise
+    {
+        if (!towers[r].IsDestroyed())
+            return r;
+        r = NextRegion(r);
+    }
+    return from;
+}

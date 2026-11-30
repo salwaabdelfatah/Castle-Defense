@@ -4,7 +4,7 @@ EnemyLists::EnemyLists() : totalCount(0)
 {
     for (int i = 0; i < 4; i++)
         killedCount[i] = 0;
-}
+}   
 
 // The lists only free their own nodes, never the enemies they point to.
 // So this destructor deletes every Enemy once. Each enemy sits in exactly
@@ -69,12 +69,19 @@ bool EnemyLists::MoveToKilled(Enemy* e)
     if (!e)
         return false;
 
-    int r = e->GetRegion();
-    Node<Enemy*>* node = active[r].Find(e);
+    //  O(1) version.
+    Node<Enemy*>* node = active[e->GetRegion()].Find(e);
+    return MoveToKilled(node);          // a null node returns false
+}
+bool EnemyLists::MoveToKilled(Node<Enemy*>* node)
+{
     if (!node)
         return false;
 
-    active[r].removeNode(node);
+    Enemy* e = node->getData();
+    int r = e->GetRegion();
+
+    active[r].removeNode(node);         // only the node is freed, not the enemy
     e->SetState(KILLED);
     killed.insertEnd(e);
     killedCount[r]++;
@@ -113,6 +120,8 @@ Enemy* EnemyLists::GetActiveAt(int index) const
 // GUI. No enemy is copied or reallocated. Returns how many were written.
 int EnemyLists::FillDrawArray(Enemy* arr[], int capacity) const
 {
+    if (arr == nullptr || capacity <= 0)
+        return 0;
     int k = 0;
     for (int r = 0; r < 4; r++)
     {
@@ -166,7 +175,7 @@ bool EnemyLists::AllFinished() const
 // Health, distance and all other properties are kept; no enemy is recreated.
 // "to" is chosen by the caller (normally NextRegion(from), skipping towers
 // that are already destroyed).
-void EnemyLists::TransferRegion(RegionType from, RegionType to)
+void EnemyLists::TransportRegion(RegionType from, RegionType to)
 {
     if (from == to)
         return;
@@ -188,7 +197,7 @@ void EnemyLists::TransferRegion(RegionType from, RegionType to)
     }
 }
 
-// Phase2 Enemies still waiting to arrive (alive = active + inactive).
+// Phase2 Enemies still waiting to arrive
 int EnemyLists::InactiveCount() const
 {
     return inactive.Count();
@@ -198,4 +207,15 @@ int EnemyLists::InactiveCount() const
 Node<Enemy*>* EnemyLists::GetKilledHead() const
 {
     return killed.GetHead();
+}
+
+int EnemyLists::ActiveCountByType(RegionType region, EnemyType type) const
+{
+    int count = 0;
+    for (Node<Enemy*>* n = active[region].GetHead(); n; n = n->getNext())
+    {
+        if (n->getData()->GetType() == type)
+            count++;
+    }
+    return count;
 }
