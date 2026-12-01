@@ -1,8 +1,8 @@
 #include <cstdlib> //rand() => Random Numbers
 #include "Tower.h"
-#include "./Castle-Defense/Enemy.h"
-#include "./Castle-Defense/Assassin.h"
-#include "./EnemyLists/EnemyLists.h"
+#include "../Castle-Defense/Enemy.h"
+#include "../Castle-Defense/Assassin.h"
+#include "../EnemyLists/EnemyLists.h"
 
 
 static const int ICE_PERCENT_MAX = 20;
