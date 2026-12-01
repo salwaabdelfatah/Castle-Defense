@@ -1356,7 +1356,7 @@ void window::StoreImage(image *imgThis, const unsigned usX, const unsigned short
 
     HBITMAP bmapOld;
 
-    if((usX + usWidth > iWindowWidth) || (usY + usHeight > iWindowHeight)) {
+    if((usX + usWidth > (unsigned int)iWindowWidth) || (usY + usHeight > iWindowHeight)) {
         cout << "Fatal Error: StoreImage selection extends outside the window!" << endl;
         return;
     }

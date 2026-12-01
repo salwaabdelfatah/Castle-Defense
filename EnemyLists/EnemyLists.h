@@ -23,11 +23,13 @@ public:
     //Phase 1
     void AddInactive(Enemy* e);                         // used by the file loader
     void ActivateArrivals(int now);                     // inactive queue -> active list of its region
-    bool MoveToKilled(Enemy* e);                        // active list -> killed list
+    bool MoveToKilled(Enemy* e);
+
+    bool MoveToKilled(Node<Enemy*>* node);// active list -> killed list
 
     Node<Enemy*>* GetActiveHead(RegionType region) const;   // to traverse one region
     Enemy* GetActiveAt(int index) const;             // i-th active enemy over all regions (random pick)
-    int           FillDrawArray(Enemy* arr[], int capacity) const;  // for GUI::DrawEnemies, returns the count
+    int  FillDrawArray(Enemy* arr[], int capacity) const;  // for GUI::DrawEnemies, returns the count
 
     int  ActiveCount(RegionType region) const;
     int  TotalActive() const;
@@ -39,7 +41,8 @@ public:
     //Phase 2
     // Moves every active enemy of "from" to "to" and re-targets the inactive
     // enemies that were going to arrive in "from" (used when a tower is destroyed).
-    void TransferRegion(RegionType from, RegionType to);
+    void TransportRegion(RegionType from, RegionType to);
     int  InactiveCount() const;                         // alive enemies = active + inactive
     Node<Enemy*>* GetKilledHead() const;                // to write the output file
+    int ActiveCountByType(RegionType region, EnemyType type) const;
 };

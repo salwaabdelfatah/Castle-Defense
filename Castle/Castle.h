@@ -17,4 +17,6 @@ public:
 
     //True when all four towers are destroyed (the game is lost).
     bool AllTowersDestroyed() const;
+
+    RegionType NextAliveRegion(RegionType from) const;
 };

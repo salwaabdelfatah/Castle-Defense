@@ -37,6 +37,9 @@ class mqueuenode {
 	mqueuenode *mqueNext;
 
 	mqueuenode() {
+	    ctInfo = NO_CLICK;
+	    iX = -1;
+	    iY = -1;
 	    mqueNext = NULL;
 	}
 };

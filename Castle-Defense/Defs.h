@@ -1,8 +1,6 @@
 #ifndef DEFS_H
 #define DEFS_H
 
-
-
 enum RegionType
 {
     REGION_A,
@@ -15,7 +13,9 @@ enum EnemyType
 {
     FIGHTER = 1,
     HEALER = 2,
-    FREEZER = 3
+    FREEZER = 3,
+    ASSASSIN = 4,
+    VAMPIRE = 5
 };
 
 enum EnemyState
@@ -26,37 +26,22 @@ enum EnemyState
     KILLED
 };
 
- const int START_DISTANCE = 60;
- const int MIN_DISTANCE = 2;
- const int MAX_KILLS_PER_STEP = 4;
- const int HEALER_PERCENT_MAX = 20;
+const int START_DISTANCE = 60;
+const int MIN_DISTANCE = 2;
+const int MAX_KILLS_PER_STEP = 4;
+const int HEALER_PERCENT_MAX = 20;
+const int FREEZE_THRESHOLD = 10;
 
-// Names provided in GUI.h / GUI.cpp must use.
-#define NoOfRegions 4
-#define MaxDistance 60
-#define MinDistance 2
-#define MaxVerticalEnemies 15
-#define MaxEnemyCount 300
-
-enum REGION
-{
-    A_REG,
-    B_REG,
-    C_REG,
-    D_REG
-};
+// Constants and types used by GUI
+const int MaxDistance = START_DISTANCE;
+const int MinDistance = MIN_DISTANCE;
+const int MaxVerticalEnemies = 15;
 
 struct Point
 {
     int x;
     int y;
-    Point(int a = 0, int b = 0)
-    {
-        x = a;
-        y = b;
-    }
 };
-
 
 RegionType NextRegion(RegionType region);
 

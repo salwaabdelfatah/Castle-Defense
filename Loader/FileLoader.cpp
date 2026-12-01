@@ -1,6 +1,9 @@
 #include "FileLoader.h"
 #include "../Castle-Defense/Fighter.h"
 #include "../Castle-Defense/Healer.h"
+#include "../Castle-Defense/Freezer.h"
+#include "../Castle-Defense/Assassin.h"
+#include "../Castle-Defense/Vampire.h"
 #include "../Castle-Defense/Defs.h"
 #include <iostream>
 #include <fstream>
@@ -96,9 +99,18 @@ bool FileLoader::Load(const char* fileName, Castle& castle, EnemyLists& lists)
                                  health, power, reloadPeriod);
             healerCount++;
         }
+        else if (type == FREEZER)
+            created = new Freezer(id, region, arrivalTime,
+                                  health, power, reloadPeriod);
+        else if (type == ASSASSIN)
+            created = new Assassin(id, region, arrivalTime,
+                                   health, power, reloadPeriod);
+        else if (type == VAMPIRE)
+            created = new Vampire(id, region, arrivalTime,
+                                  health, power, reloadPeriod);
         else
         {
-            cout << "Error: Phase 1 accepts only types 1 and 2." << endl;
+            cout << "Error: Invalid enemy type." << endl;
             file.close();
             return false;
         }

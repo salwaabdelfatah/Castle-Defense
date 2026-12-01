@@ -31,8 +31,8 @@ private:
 		BattleAreaHeight = WindHeight - MenuBarHeight - StatusBarHeight,		
 		YHalfBattleArea = MenuBarHeight + BattleAreaHeight/2, //The y coordinate of half the Battle area
 
-		CastleStartX = WindWidth * 0.4, //The x coordinate of the upper left corner of the castle
-		CastleEndX = WindWidth * 0.6,   //The x coordinate of the lower right corner of the castle
+		CastleStartX = (int)(WindWidth * 0.4), //The x coordinate of the upper left corner of the castle
+		CastleEndX = (int)(WindWidth * 0.6),   //The x coordinate of the lower right corner of the castle
 
 		CastleWidth = CastleEndX - CastleStartX, //The width of the castle (Note: the castle is a Square)
 

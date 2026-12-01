@@ -28,6 +28,8 @@ class kqueuenode {
 	kqueuenode *kqueNext;
 	
 	kqueuenode() {
+	    ktInfo = NO_KEYPRESS;
+	    cValue = 0;
 	    kqueNext = NULL;
 	}
 };
