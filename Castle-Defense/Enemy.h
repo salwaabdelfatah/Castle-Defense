@@ -2,7 +2,6 @@
 #define ENEMY_H
 #include "Defs.h"
 #include "../CMUgraphicsLib/colors.h"
-
 class Enemy
 {
 protected:
@@ -47,12 +46,11 @@ public:
     double GetOriginalHealth();
     int GetPower();
     int GetReloadedPeriod();
-    int GetDistance() const;
+    int GetDistance()const;
     EnemyState GetState();
     int GetFirstShotTime();
     int GetKillTime();
     int GetFrozenUntil();
-    color GetColor() const;
 
     bool IsActive(int _time);
     bool IsFrozen(int _time);
@@ -61,6 +59,7 @@ public:
     virtual double Act(int _time) = 0;   //each enemy type defines its own action and it returns the effect heal/damage/ice
     bool CanAct(int _time);
     void ScheduleNextAction(int _time);
+    color GetColor()const;
     virtual ~Enemy();
 
 };

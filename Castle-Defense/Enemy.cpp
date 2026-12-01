@@ -42,31 +42,17 @@ void Enemy::SetFrozenUntil(int _time) { FrozenUntil = _time; }
 
 int Enemy::GetID() { return Id; }
 EnemyType Enemy::GetType() { return Type; }
-RegionType Enemy::GetRegion() const { return Region; }
+RegionType Enemy::GetRegion()const { return Region; }
 int Enemy::GetArrivalTime() { return ArrivalTime; }
 double Enemy::GetHealth() { return Health; }
 double Enemy::GetOriginalHealth() { return OriginalHealth; }
 int Enemy::GetPower() { return Power; }
 int Enemy::GetReloadedPeriod() { return ReloadPeriod; }
-int Enemy::GetDistance() const { return Distance; }
+int Enemy::GetDistance()const { return Distance; }
 EnemyState Enemy::GetState() { return State; }
 int Enemy::GetFirstShotTime() { return FirstShotTime; }
 int Enemy::GetKillTime() { return KillTime; }
 int Enemy::GetFrozenUntil() { return FrozenUntil; }
-
-color Enemy::GetColor() const
-{
-    switch (Type)
-    {
-    case FIGHTER:  return RED;
-    case HEALER:   return DARKGREEN;
-    case FREEZER:  return BLUE;
-    case ASSASSIN: return BLACK;
-    case VAMPIRE:  return DARKMAGENTA;
-    default:       return BROWN;
-    }
-}
-
 bool Enemy::IsFrozen(int _time)
 {
     return State == FROZEN && _time < FrozenUntil; //it means the enmey is still frozen for period of time 
@@ -101,4 +87,19 @@ bool Enemy::CanAct(int _time)
 void Enemy::ScheduleNextAction(int _time)
 {
     NextActionTime = _time + ReloadPeriod + 1; // when the enemy can attack again ? after its reload period pass 
+}
+
+// GetColor is used to assign a unique color for each enemy type 
+
+color Enemy::GetColor() const
+{
+    switch (Type)
+    {
+    case FIGHTER:  return RED;
+    case HEALER:   return DARKGREEN;
+    case FREEZER:  return BLUE;
+    case ASSASSIN: return BLACK;
+    case VAMPIRE:  return DARKMAGENTA;
+    default:       return BROWN;
+    }
 }
