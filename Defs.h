@@ -35,6 +35,18 @@ enum EnemyState
  const int FREEZE_THRESHOLD = 10;
 
 
+ // Constants and types used by GUI
+ const int MaxDistance = START_DISTANCE;
+ const int MinDistance = MIN_DISTANCE;
+ const int MaxVerticalEnemies = 15;
+
+ struct Point
+ {
+     int x;
+     int y;
+ };
+
+
 RegionType NextRegion(RegionType region);
 
 #endif
