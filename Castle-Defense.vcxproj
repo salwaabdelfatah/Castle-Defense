@@ -151,11 +151,15 @@
     <ClCompile Include="Castle-Defense/Fighter.cpp" />
     <ClCompile Include="Castle-Defense/Healer.cpp" />
     <ClCompile Include="Castle-Defense/Freezer.cpp" />
+    <ClCompile Include="Castle-Defense/Vampire.cpp" />
+    <ClCompile Include="Castle-Defense/Assassin.cpp" />
     <ClCompile Include="Tower/Tower.cpp" />
     <ClCompile Include="Castle/Castle.cpp" />
     <ClCompile Include="EnemyLists/EnemyLists.cpp" />
     <ClCompile Include="Castle-Defense/Defs.cpp" />
     <ClCompile Include="GUI/GUI.cpp" />
+    <ClCompile Include="DS/SortHelper.cpp" />
+    <ClCompile Include="Output/OutputWriter.cpp" />
     <ClCompile Include="CMUgraphicsLib/auxil.cpp" />
     <ClCompile Include="CMUgraphicsLib/CMUgraphics.cpp" />
     <ClCompile Include="CMUgraphicsLib/colors.cpp" />

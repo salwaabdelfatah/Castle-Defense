@@ -1,5 +1,5 @@
 #include "SortHelper.h"
-#include "Enemy.h"
+#include "../Castle-Defense/Enemy.h"
 
 void SortByFD(Enemy* arr[], int n)
 {

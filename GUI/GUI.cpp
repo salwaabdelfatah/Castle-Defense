@@ -57,9 +57,20 @@ void GUI::PrintMessage(string msg) const	//Prints a message on status bar
 	ClearStatusBar();	//First clear the status bar
 	
 	pWind->SetPen(DARKRED);
-	pWind->SetFont(18, BOLD , BY_NAME, "Arial");   
-	pWind->DrawString(10, WindHeight - (int) (StatusBarHeight/1.5), msg); // You may need to change these coordinates later 
-	                                                                      // to be able to write multi-line
+	pWind->SetFont(16, BOLD , BY_NAME, "Arial");   
+
+	int y = WindHeight - StatusBarHeight + 12;
+	size_t start = 0;
+	while (start <= msg.size())
+	{
+		size_t pos = msg.find('\n', start);
+		string line = (pos == string::npos) ? msg.substr(start) : msg.substr(start, pos - start);
+		pWind->DrawString(10, y, line);
+		if (pos == string::npos)
+			break;
+		y += 24;
+		start = pos + 1;
+	}
 }
 //////////////////////////////////////////////////////////////////////////////////////////
 void GUI::DrawString(const int iX, const int iY, const string Text)
@@ -148,10 +159,10 @@ void GUI::DrawCastle() const
 	// 5- Writing the letter of each region (A, B, C, D)
 	pWind->SetPen(BROWN);
 	pWind->SetFont(25, BOLD , BY_NAME, "Arial");
-	pWind->DrawString(CastleStartX + 0.44*L, CastleStartY + 5*L/12, "A");
-	pWind->DrawString(CastleStartX + 0.44*L, YHalfBattleArea + 5*L/12, "D");
-	pWind->DrawString(WindWidth/2 + 0.44*L, CastleStartY + 5*L/12, "B");
-	pWind->DrawString(WindWidth/2 + 0.44*L, YHalfBattleArea + 5*L/12, "C");
+	pWind->DrawString((int)(CastleStartX + 0.44*L), CastleStartY + 5*L/12, "A");
+	pWind->DrawString((int)(CastleStartX + 0.44*L), YHalfBattleArea + 5*L/12, "D");
+	pWind->DrawString((int)(WindWidth/2 + 0.44*L), CastleStartY + 5*L/12, "B");
+	pWind->DrawString((int)(WindWidth/2 + 0.44*L), YHalfBattleArea + 5*L/12, "C");
 
 	// 6- Drawing the 2 vertical brown lines at distance 60
 	// that is because some rounding errors may occur if you choose another width and height for the window
@@ -269,4 +280,3 @@ void GUI::DrawBattle(Enemy* enemies[],int size) const
 	DrawCastle();
 	DrawEnemies(enemies, size);
 }
-
