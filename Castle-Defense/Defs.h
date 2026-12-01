@@ -18,6 +18,9 @@ enum EnemyType
     FREEZER = 3,
     ASSASSIN = 4,
     VAMPIRE = 5
+    FREEZER = 3,
+    ASSASSIN = 4,
+    VAMPIRE = 5
 };
 
 enum EnemyState
