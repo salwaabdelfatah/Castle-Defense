@@ -1,4 +1,5 @@
 #include "Castle.h"
+static const double RECONSTRUCT_MIN_FRACTION = 1.0 / 3.0;   
 void Castle::Init(double _towerHealth, int _maxTargets, double _towerPower)
 {
     for (int i = 0; i < 4; i++)
@@ -40,4 +41,33 @@ RegionType Castle::NextAliveRegion(RegionType from) const
         r = NextRegion(r);
     }
     return from;
+}
+//bonus
+bool Castle::TryReconstruct()
+{
+
+    bool hasDestroyedTower = false;
+    double totalInitial = 0;     // the towers can be different, so add up each tower's own start health
+    double totalCurrent = 0;
+
+    for (int i = 0; i < 4; i++)
+    {
+        if (towers[i].IsDestroyed())
+            hasDestroyedTower = true;
+
+        totalInitial += towers[i].GetInitialHealth();
+        totalCurrent += towers[i].GetHealth();
+    }
+
+    if (!hasDestroyedTower)
+        return false;
+
+    if (totalCurrent <= totalInitial * RECONSTRUCT_MIN_FRACTION)
+        return false;
+
+    double newHealth = totalCurrent / 4.0;
+    for (int i = 0; i < 4; i++)
+        towers[i].SetHealth(newHealth);
+
+    return true;
 }

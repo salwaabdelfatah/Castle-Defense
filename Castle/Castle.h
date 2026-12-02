@@ -5,7 +5,6 @@ class Castle
 {
 private:
     Tower towers[4];     // index = region (REGION_A = 0 ... REGION_D = 3)
-
 public:
     //Gives each tower its id and region (A..D) and the same
     //starting values read from the first line of the input file (TH N TP).
@@ -19,4 +18,6 @@ public:
     bool AllTowersDestroyed() const;
 
     RegionType NextAliveRegion(RegionType from) const;
+	//bonus
+    bool TryReconstruct();
 };
