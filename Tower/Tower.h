@@ -11,6 +11,7 @@ private:
     int id;
     RegionType region;
     double health;
+    double initialHealth;   // bouns
     double power;
     int maxTargets;
     double iceAccumulated;
@@ -60,6 +61,10 @@ public:
     // Returns false if the tower cannot fire (destroyed or frozen).
     bool Shoot(Enemy* e, int now);
 
+	//bonus
+    double GetInitialHealth() const;   // health the tower started with
+    // Sets the health directly 
+    void SetHealth(double newHealth);
     
 
 };

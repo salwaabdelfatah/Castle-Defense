@@ -10,7 +10,7 @@ static const int ICE_PERCENT_MAX = 20;
 static const int ICE_CHANCE_PERCENT = 20;
 
 Tower::Tower()
-    : id(0), region(REGION_A), health(0), power(0), maxTargets(0),
+    : id(0), region(REGION_A), health(0), initialHealth(0), power(0), maxTargets(0),
     iceAccumulated(0), frozenStep(-1), damageTaken(0), totalFires(0), iceFires(0)
 {
 }
@@ -20,9 +20,10 @@ void Tower::Init(int _id, RegionType _region, double _health, int _maxTargets, d
     id = _id;
     region = _region;
     health = _health;
+    initialHealth = _health;
     maxTargets = _maxTargets;
     power = _power;
-
+        
     iceAccumulated = 0;
     frozenStep = -1;
     damageTaken = 0;
@@ -35,6 +36,8 @@ int Tower::GetID() const { return id; }
 RegionType Tower::GetRegion() const { return region; }
 
 double Tower::GetHealth() const { return health; }
+//bouns
+double Tower::GetInitialHealth() const { return initialHealth; }
 
 double Tower::GetPower() const { return power; }
 
@@ -268,4 +271,12 @@ bool Tower::Shoot(Enemy* e, int now)
     totalFires++;
 
     return true;
+}
+// Bonus: Sets the health directly
+void Tower::SetHealth(double newHealth)
+{
+    if (newHealth < 0)
+        newHealth = 0;
+
+    health = newHealth;
 }
