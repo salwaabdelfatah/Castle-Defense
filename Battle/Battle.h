@@ -30,6 +30,7 @@ private:
     GameMode mode;
     GameResult gameResult;
     bool initialized;
+    bool IsReconstructed;
     bool regionTransported[4];
     std::string outputFileName;
 
