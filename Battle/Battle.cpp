@@ -7,7 +7,7 @@
 #include <ctime>
 using namespace std;
 
-static const int MAX_SIMULATION_STEPS = 2000;
+static const int MAX_SIMULATION_STEPS = 600;
 
 Battle::Battle()
 {
@@ -19,6 +19,7 @@ Battle::Battle()
     mode = MODE_INTERACTIVE;
     gameResult = GAME_RUNNING;
     initialized = false;
+    IsReconstructed = false;
     outputFileName = "output.txt";
 
     for (int i = 0; i < 4; i++)
@@ -40,6 +41,7 @@ bool Battle::Init(const char* fileName, const char* outFile, GameMode gameMode)
     gameResult = GAME_RUNNING;
     currentTime = 0;
     initialized = false;
+    IsReconstructed = false;
 
     for (int i = 0; i < 4; i++)
         regionTransported[i] = false;
@@ -96,31 +98,27 @@ void Battle::Run()
 
 bool Battle::BattleSimulation()
 {
-    // 1. Activate arrivals.
+    
     ChangeToActive(currentTime);
-
-    // 2. Unfreeze enemies whose freeze duration ended.
+ 
     UpdateFrozenState();
 
-    // 3. Enemies that can act perform their action.
     EnemiesAct();
 
-    // 4. Each tower picks up to N targets by priority and fires.
     TowersFire();
-
-    // 5. Mark enemies with health <= 0 as killed.
+  
     MarkKilled();
-
-    // 6. Transport enemies of destroyed towers clockwise.
+  
+    IsReconstructed = castle.TryReconstruct();
     TransportDestroyedTowers();
 
-    // 7. Move surviving enemies that arrived before this step.
+   
     MoveActive();
 
-    // 8. Check WIN, LOSS, DRAWN, or continue.
+    
     gameResult = CheckGameState();
 
-    // 9. Draw and print status bar in interactive mode, then wait for a click.
+   
     if (mode == MODE_INTERACTIVE && gui != NULL)
     {
         DrawEnemies();
@@ -326,6 +324,9 @@ void Battle::printinfo()
 {
     ostringstream out;
     out << "Time Step: " << currentTime;
+
+    if (IsReconstructed)
+        out << "   |   [Towers Reconstructed!]";
 
     if (gameResult == GAME_WIN)
         out << "   |   Game is WIN";
