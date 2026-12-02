@@ -31,7 +31,7 @@
       <Filter>Resource Files</Filter>
     </ClCompile>
     <ClCompile Include="Assassin.cpp">
-      <Filter>Resource Files</Filter>
+      <Filter>Header Files</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>

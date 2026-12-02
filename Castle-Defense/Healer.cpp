@@ -22,6 +22,8 @@ double Healer::Act(int _time)
 }
 double Healer::HealAmount() // Healing Amount = Power / Distance 
 {
+	if (Distance <= 0)
+		return 0.0;
 	return (double)Power / Distance;
 }
 bool Healer::CanHeal(Enemy* _target) {
