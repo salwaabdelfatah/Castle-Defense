@@ -29,6 +29,8 @@ double Freezer::Act(int _time)
 // The tower rejects any shot at or above FREEZE_THRESHOLD.
 double Freezer::IceAmount()
 {
+	if (Distance <= 0)
+		return 0.0;
 	return (double)Power / Distance;
 }
 

@@ -24,9 +24,8 @@ double Vampire::Act(int _time)
 	ScheduleNextAction(_time);
 
 	double damage = (double)Power / Distance;
-
-	// Heal by the damage dealt, never above original health (team decision)
-	double newHealth = Health + damage;
+	// Heal by the double damage dealt, never above original health (team decision)
+	double newHealth = (Health + damage) * 2;
 	SetHealth(newHealth > OriginalHealth ? OriginalHealth : newHealth);
 
 	return damage;
