@@ -197,6 +197,14 @@
     <ClCompile Include="CMUgraphicsLib/jpeg/jquant2.c" />
     <ClCompile Include="CMUgraphicsLib/jpeg/jutils.c" />
   </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="Castle-Defense\Assassin.h" />
+    <ClInclude Include="Castle-Defense\Enemy.h" />
+    <ClInclude Include="Castle-Defense\Fighter.h" />
+    <ClInclude Include="Castle-Defense\Freezer.h" />
+    <ClInclude Include="Castle-Defense\Healer.h" />
+    <ClInclude Include="Castle-Defense\Vampire.h" />
+  </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">
   </ImportGroup>
